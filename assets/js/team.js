@@ -40,10 +40,20 @@ if (el) el.innerHTML = `
         </article>
 
         <article class="person">
-          <span class="avatar" aria-hidden="true">?</span>
+          <img src="${ROOT}assets/img/equipo/rivera-martinez.webp" alt="Dr. Wilfredo A. Rivera-Martínez" width="240" height="240" loading="lazy">
           <div>
-            <h3><span lang="es">Tercer responsable</span><span lang="en">Third author</span></h3>
-            <p class="small muted"><span lang="es">Pendiente: nombre, filiación, breve reseña y foto.</span><span lang="en">Pending: name, affiliation, short bio and photo.</span></p>
+            <h3>Dr. Wilfredo A. Rivera-Martínez</h3>
+            <p class="role"><span lang="es">Endocrinología · Clínica Imbanaco y Clínica de Occidente, Cali</span><span lang="en">Endocrinology · Clínica Imbanaco and Clínica de Occidente, Cali</span></p>
+            <div lang="es">
+              <p>Endocrinólogo egresado de la Universidad de Antioquia, con ejercicio clínico en la Clínica Imbanaco y la Clínica de Occidente de Cali, Colombia. Realizó una estancia formativa en Endocrinología de Tumores en el Hospital Universitario Ramón y Cajal de Madrid, España, donde fortaleció su formación en el abordaje de las enfermedades endocrinas tumorales y complejas.</p>
+              <p>Su actividad clínica e investigadora se centra especialmente en las enfermedades endocrinas raras, con énfasis en el síndrome de Cushing, la acromegalia y el feocromocitoma. Es creador de los registros colombianos de síndrome de Cushing y acromegalia, iniciativas orientadas a fortalecer el conocimiento epidemiológico, caracterizar las particularidades clínicas de estas enfermedades en la población colombiana y promover la investigación colaborativa para mejorar su diagnóstico y tratamiento.</p>
+              <p>Su interés académico se enfoca en el desarrollo de investigación clínica en enfermedades endocrinas poco frecuentes, la generación de evidencia científica local y la consolidación de redes de colaboración que contribuyan a mejorar la atención integral de los pacientes con patologías endocrinológicas complejas.</p>
+            </div>
+            <div lang="en">
+              <p>Endocrinologist trained at the University of Antioquia, practising at Clínica Imbanaco and Clínica de Occidente in Cali, Colombia. He completed a training stay in Tumor Endocrinology at Ramón y Cajal University Hospital in Madrid, Spain, where he strengthened his training in the management of tumoral and complex endocrine diseases.</p>
+              <p>His clinical and research work focuses on rare endocrine diseases, with an emphasis on Cushing's syndrome, acromegaly and pheochromocytoma. He created the Colombian registries of Cushing's syndrome and acromegaly, initiatives aimed at strengthening epidemiological knowledge, characterizing the clinical features of these diseases in the Colombian population and promoting collaborative research to improve their diagnosis and treatment.</p>
+              <p>His academic interest is in clinical research on rare endocrine diseases, the generation of local scientific evidence and the consolidation of collaborative networks that help improve comprehensive care for patients with complex endocrine conditions.</p>
+            </div>
           </div>
         </article>
 `;
