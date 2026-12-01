@@ -70,3 +70,7 @@ Herramienta original en Shiny: [cushing-predictor](https://github.com/carloseste
 ## Contacto / Contact
 
 Carlos Builes · [github.com/carlosestebanbuiles](https://github.com/carlosestebanbuiles)
+
+## Licencia
+
+Código: MIT. Textos e ilustraciones propias: CC BY 4.0. Los logotipos de SEEN y Recordati, las fotografías y los nombres de los autores quedan excluidos de ambas licencias. Ver [LICENSE](LICENSE).
