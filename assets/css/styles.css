@@ -435,3 +435,7 @@ body[data-site="patients"] { font-size: 17px; }
 .pubs { padding-left: 1.2em; margin: 6px 0 14px; }
 .pubs li { margin-bottom: 8px; line-height: 1.45; }
 .pubs a { word-break: break-all; }
+.sponsors { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; padding: 6px 0 16px; }
+.sponsors img { width: auto; display: block; }
+.sponsors-mini { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 0 0 16px; }
+.sponsors-mini img { width: auto; display: block; opacity: .85; }

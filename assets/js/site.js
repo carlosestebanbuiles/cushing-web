@@ -147,7 +147,13 @@ function renderFooter() {
   <footer class="site-footer">
     <div class="container">
       <p style="margin-bottom:6px"><strong style="color:var(--navy)">${L("Responsables", "Authors")}:</strong> Dra. Marta Araujo-Castro · Dr. Carlos E. Builes-Montaño · Dr. Wilfredo A. Rivera-Martínez · <a href="${ROOT}acerca/#responsables">${L("ver equipo y filiaciones", "see team and affiliations")}</a></p>
-      <p class="small muted" style="margin-bottom:14px">${L("Las filiaciones son personales y no implican el aval institucional de los centros. Aval de sociedades científicas: en trámite.", "Affiliations are personal and do not imply institutional endorsement. Endorsement by scientific societies: in progress.")}</p>
+      <p class="small muted" style="margin-bottom:14px">${L("Las filiaciones son personales y no implican el aval institucional de los centros.", "Affiliations are personal and do not imply institutional endorsement.")}</p>
+      <div class="sponsors-mini">
+        <span class="small muted">${L("Con el auspicio de", "Supported by")}</span>
+        <img src="${ROOT}assets/img/apoyo/seen.svg" alt="SEEN · Sociedad Española de Endocrinología y Nutrición" height="46">
+        <img src="${ROOT}assets/img/apoyo/recordati.svg" alt="Recordati" height="17">
+        <a class="small" href="${ROOT}acerca/#auspicio">${L("ver detalles", "details")}</a>
+      </div>
       <p class="small">${L(
         "Herramienta de apoyo para profesionales de la salud. No sustituye el juicio clínico ni la valoración por un especialista. Los cálculos se realizan en su navegador: no se envía ni se guarda ningún dato.",
         "Decision-support tool for healthcare professionals. It does not replace clinical judgement or specialist assessment. Calculations run in your browser: no data is sent or stored."
