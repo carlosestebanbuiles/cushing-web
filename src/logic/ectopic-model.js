@@ -70,7 +70,8 @@ export function predict(inputs) {
     potassium: Number(inputs.potassium),
     pituitarySize: Number(inputs.pituitarySize),
   };
-  const errors = validateInputs(x);
+  // Validar los valores tal como llegan: un campo vacío no debe convertirse en 0.
+  const errors = validateInputs(inputs);
   if (errors.length) return { ok: false, errors };
   const c = MODEL.coefficients;
   const contributions = {

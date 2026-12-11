@@ -439,3 +439,4 @@ body[data-site="patients"] { font-size: 17px; }
 .sponsors img { width: auto; display: block; }
 .sponsors-mini { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 0 0 16px; }
 .sponsors-mini img { width: auto; display: block; opacity: .85; }
+.result.stale .prob, .result.stale .meter, .result.stale .band-label, .result.stale #band-text { opacity: .4; }

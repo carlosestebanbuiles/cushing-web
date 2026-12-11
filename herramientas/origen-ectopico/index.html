@@ -85,16 +85,26 @@
                   <span class="err" id="k-err"></span>
                 </div>
                 <div class="field">
-                  <label for="size"><span lang="es">Diámetro máximo de lesión hipofisaria</span><span lang="en">Maximum pituitary lesion diameter</span></label>
+                  <label for="mri"><span lang="es">Resonancia magnética hipofisaria</span><span lang="en">Pituitary MRI</span></label>
+                  <select id="mri" aria-describedby="mri-err">
+                    <option value="" data-es="Seleccione…" data-en="Select…">Seleccione…</option>
+                    <option value="lesion" data-es="Lesión visible" data-en="Visible lesion">Lesión visible</option>
+                    <option value="none" data-es="Sin lesión visible" data-en="No visible lesion">Sin lesión visible</option>
+                    <option value="notdone" data-es="No realizada" data-en="Not performed">No realizada</option>
+                  </select>
+                  <span class="err" id="mri-err"></span>
+                </div>
+                <div class="field" id="size-field" hidden>
+                  <label for="size"><span lang="es">Diámetro máximo de la lesión</span><span lang="en">Maximum lesion diameter</span></label>
                   <div class="input-row">
                     <input id="size" type="number" inputmode="decimal" min="0" max="30" step="any" aria-describedby="size-err">
                     <span class="btn btn-ghost" style="min-height:44px;padding:0 12px;pointer-events:none;border-color:var(--border-strong);color:var(--muted)">mm</span>
                   </div>
-                  <span class="hint"><span lang="es">Resonancia magnética. Introduzca 0 si no hay lesión visible.</span><span lang="en">MRI. Enter 0 if no lesion is visible.</span></span>
                   <span class="err" id="size-err"></span>
                 </div>
               </div>
               <div class="sticky-actions" style="margin-top:18px">
+                <button type="submit" class="btn btn-primary" id="calc"><span lang="es">Calcular</span><span lang="en">Calculate</span></button>
                 <button type="button" class="btn btn-ghost" id="example"><span lang="es">Cargar ejemplo</span><span lang="en">Load example</span></button>
                 <button type="reset" class="btn btn-ghost" id="reset"><span lang="es">Limpiar</span><span lang="en">Clear</span></button>
               </div>
@@ -106,16 +116,22 @@
         <div>
           <div id="result" class="result" aria-live="polite">
             <p class="muted" id="result-empty" style="margin:0">
-              <span lang="es">Confirme la aplicabilidad e introduzca los cuatro valores. El resultado se calcula al instante.</span>
-              <span lang="en">Confirm applicability and enter the four values. The result updates instantly.</span>
+              <span lang="es">Confirme la aplicabilidad, introduzca los datos y pulse <strong>Calcular</strong>.</span>
+              <span lang="en">Confirm applicability, enter the data and press <strong>Calculate</strong>.</span>
             </p>
+            <div id="result-notdone" hidden>
+              <p style="margin:0 0 8px;color:var(--navy);font-weight:600"><span lang="es">Sin resonancia, el modelo publicado no puede aplicarse.</span><span lang="en">Without MRI, the published model cannot be applied.</span></p>
+              <p class="small muted" style="margin:0"><span lang="es">El modelo incluye el diámetro de la lesión en la RM. «Sin lesión visible» (0 mm) no equivale a no tener RM: introducir 0 sin haberla hecho subestimaría la probabilidad de un origen hipofisario. Solicite la RM o valore el caso con las demás pruebas.</span><span lang="en">The model includes the lesion diameter on MRI. "No visible lesion" (0 mm) is not the same as no MRI: entering 0 without one would underestimate the probability of a pituitary source. Request the MRI or assess the case with the other tests.</span></p>
+            </div>
             <div id="result-body" hidden>
+              <p class="small" id="stale" hidden style="margin:0 0 10px;padding:8px 10px;border-radius:8px;background:var(--amber-50);border:1px solid #f0dcb4;color:var(--navy)"><span lang="es">Los datos cambiaron. Pulse <strong>Calcular</strong> para actualizar el resultado.</span><span lang="en">The data changed. Press <strong>Calculate</strong> to update the result.</span></p>
               <div class="small muted"><span lang="es">Probabilidad estimada de origen ectópico</span><span lang="en">Estimated probability of ectopic origin</span></div>
               <div class="prob" id="prob">—</div>
               <span class="band-label" id="band-label"></span>
               <div class="meter" aria-hidden="true"><div class="pin" id="pin"></div></div>
               <div class="meter-scale" aria-hidden="true"><span>0 %</span><span>25 %</span><span>50 %</span><span>75 %</span><span>100 %</span></div>
               <p id="band-text" style="margin:14px 0 0;color:var(--navy);font-weight:500"></p>
+              <p class="small muted" id="used" style="margin:10px 0 0"></p>
             </div>
           </div>
 
@@ -123,6 +139,7 @@
             <h3><span lang="es">¿Qué pesa en este resultado?</span><span lang="en">What drives this result?</span></h3>
             <p class="small muted"><span lang="es">Contribución de cada variable al predictor lineal (log-odds). Hacia la derecha aumenta la probabilidad de origen ectópico; hacia la izquierda la disminuye.</span><span lang="en">Contribution of each variable to the linear predictor (log-odds). To the right increases the probability of ectopic origin; to the left decreases it.</span></p>
             <div class="contrib" id="contrib"></div>
+            <p class="small muted" style="margin:12px 0 0"><span lang="es">En el modelo final, la CLU aporta muy poco una vez consideradas la ACTH y el potasio: su peso es casi nulo y ligeramente negativo, de modo que pasar de 3,5 a 50 ×LSN cambia la probabilidad como máximo unos 2 puntos porcentuales, y solo décimas cuando la probabilidad es baja o alta. Es una propiedad del modelo publicado, no un error de cálculo.</span><span lang="en">In the final model, UFC adds very little once ACTH and potassium are accounted for: its weight is close to zero and slightly negative, so going from 3.5 to 50 ×ULN changes the probability by at most about 2 percentage points, and only by tenths when the probability is low or high. This is a property of the published model, not a calculation error.</span></p>
           </div>
 
           <div class="card chart" id="sens" hidden style="margin-top:20px">

@@ -159,7 +159,7 @@ function renderFooter() {
         "Decision-support tool for healthcare professionals. It does not replace clinical judgement or specialist assessment. Calculations run in your browser: no data is sent or stored."
       )}</p>
       <div class="footer-row">
-        <span>${L("Propuesta conceptual · versión 0.1", "Concept proposal · version 0.1")}</span>
+        <span>${L("Propuesta conceptual · versión 0.4", "Concept proposal · version 0.4")}</span>
         <nav aria-label="Pie">
           <a href="${ROOT}acerca/#aviso">${L("Aviso legal", "Legal notice")}</a>
           <a href="${ROOT}acerca/#privacidad">${L("Privacidad", "Privacy")}</a>

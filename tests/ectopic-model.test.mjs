@@ -56,3 +56,11 @@ test("monotonía: más ACTH sube la probabilidad; más potasio y tumor mayor la 
   assert.ok(dec(sweep(base, "potassium", 1, 6)));
   assert.ok(dec(sweep(base, "pituitarySize", 0, 30)));
 });
+
+test("un campo vacío se rechaza y no se trata como 0", () => {
+  const r = predict({ acth: "", ufc: 3, potassium: 3.5, pituitarySize: 0 });
+  assert.equal(r.ok, false);
+  assert.ok(r.errors.some((e) => e.field === "acth" && e.code === "required"));
+  const r2 = predict({ acth: 100, ufc: 3, potassium: 3.5, pituitarySize: "" });
+  assert.equal(r2.ok, false);
+});
