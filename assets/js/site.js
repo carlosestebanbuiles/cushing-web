@@ -105,7 +105,6 @@ function renderHeader() {
         ${(PATIENTS ? NAV_PATIENTS : NAV).map((n) => `<a href="${ROOT}${n.href}"${n.key === PAGE ? ' aria-current="page"' : ""}>${L(n.es, n.en)}</a>`).join("")}
       </nav>
       <div class="header-tools">
-        <span class="badge-pre">${PATIENTS ? L("Demo · borrador", "Demo · draft") : L("Versión preliminar", "Preliminary version")}</span>
         <div class="lang-toggle" role="group" aria-label="Idioma / Language">
           <button type="button" data-lang="es" aria-pressed="false">ES</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -136,7 +135,7 @@ function renderFooter() {
       )}</p>
       <p class="small">${L("Este sitio no recoge ni guarda ningún dato.", "This site does not collect or store any data.")}</p>
       <div class="footer-row">
-        <span>${L("Propuesta conceptual · demo de pacientes", "Concept proposal · patient demo")}</span>
+        <span>cushingtools.org · ${L("versión 1.0 · diciembre de 2026", "version 1.0 · December 2026")}</span>
         <nav aria-label="Pie"><a href="${ROOT}pacientes/recursos/">${L("Recursos de confianza", "Trusted resources")}</a><a href="${ROOT}pacientes/entender/#preguntas">${L("Preguntas frecuentes", "FAQ")}</a><a href="${ROOT}pacientes/responsables/">${L("Quiénes somos", "About us")}</a></nav>
       </div>
     </div>
@@ -159,12 +158,12 @@ function renderFooter() {
         "Decision-support tool for healthcare professionals. It does not replace clinical judgement or specialist assessment. Calculations run in your browser: no data is sent or stored."
       )}</p>
       <div class="footer-row">
-        <span>${L("Propuesta conceptual · versión 0.4", "Concept proposal · version 0.4")}</span>
+        <span>${L("Sitio oficial", "Official site")}: cushingtools.org · ${L("versión 1.0 · diciembre de 2026", "version 1.0 · December 2026")}</span>
         <nav aria-label="Pie">
           <a href="${ROOT}acerca/#aviso">${L("Aviso legal", "Legal notice")}</a>
           <a href="${ROOT}acerca/#privacidad">${L("Privacidad", "Privacy")}</a>
           <a href="${ROOT}evidencia/#citar">${L("Cómo citar", "How to cite")}</a>
-          <a href="https://github.com/carlosestebanbuiles">GitHub</a>
+          <a href="https://github.com/carlosestebanbuiles/cushing-web">GitHub</a>
         </nav>
       </div>
     </div>
